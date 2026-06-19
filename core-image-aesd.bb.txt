@@ -1,0 +1,22 @@
+SUMMARY = "Custom AESD Embedded Linux Image"
+
+DESCRIPTION = "Yocto image for Assignment 6"
+
+LICENSE = "MIT"
+
+inherit core-image
+
+IMAGE_INSTALL += " \
+    packagegroup-core-boot \
+    busybox \
+    openssh \
+    aesdsocket \
+"
+
+IMAGE_FEATURES += " \
+    ssh-server-openssh \
+"
+
+IMAGE_FSTYPES += "tar.gz"
+
+export IMAGE_BASENAME = "core-image-aesd"

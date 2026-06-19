@@ -1,0 +1,13 @@
+# Layer configuration for meta-aesd
+
+BBPATH .= ":${LAYERDIR}"
+
+BBFILES += "${LAYERDIR}/recipes-*/*/*.bb \
+            ${LAYERDIR}/recipes-*/*/*.bbappend"
+
+BBFILE_COLLECTIONS += "aesd"
+BBFILE_PATTERN_aesd = "^${LAYERDIR}/"
+BBFILE_PRIORITY_aesd = "6"
+
+LAYERDEPENDS_aesd = "core"
+LAYERSERIES_COMPAT_aesd = "kirkstone"
